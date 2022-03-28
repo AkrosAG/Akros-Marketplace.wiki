@@ -38,7 +38,7 @@ The list of fields with the identifier "field_type_definition_id", to be used in
     },
     {
       "field_type_definition_id": 10,
-      "description": "Picture"
+      "description": "Input upload"
     },
     {
       "field_type_definition_id": 11,
@@ -51,4 +51,20 @@ The list of fields with the identifier "field_type_definition_id", to be used in
     {
       "field_type_definition_id": 13,
       "description": "Select counter"
+    },
+    {
+      "field_type_definition_id": 14,
+      "description": "Text input 1/3"
+    },
+    {
+      "field_type_definition_id": 15,
+      "description": "Text input 1/2"
+    },
+    {
+      "field_type_definition_id": 16,
+      "description": "Selector 1/3"
+    },
+    {
+      "field_type_definition_id": 17,
+      "description": "Date 1/3"
     }
