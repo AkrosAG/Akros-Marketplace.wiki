@@ -59,4 +59,8 @@ The list of fields with the identifier "field_type_definition_id", to be used in
     {
       "field_type_definition_id": 15,
       "description": "Select counter 1/3"
+    },
+    {
+      "field_type_definition_id": 16,
+      "description": "Boolean checkbox"
     }
