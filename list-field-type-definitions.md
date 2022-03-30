@@ -29,7 +29,7 @@ The list of fields with the identifier "field_type_definition_id", to be used in
       "description": "Select 1/3"
     },
     {
-      "field_type_definition_id": 9,
+      "field_type_definition_id": 8,
       "description": "Boolean"
     },
     {
