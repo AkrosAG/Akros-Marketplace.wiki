@@ -7,7 +7,7 @@ Liquibase Developer Workflow:
     - The changeSet should be in the changelog-file of the current version (Currently 0.1 until there is a release), NOT the main
     - As a best practice, there should be only one change per changeSet
 
-2. Run the backend to trigger the liquibase update command through Maven. 
+2. Run the backend to trigger the `liquibase update` command through Maven. 
 	- Alternatively the `liquibase update` can be run if the liquibase CLI is installed
 
 3. Make the corresponding changes in the application code (i.e. entities, repositories etc.).
