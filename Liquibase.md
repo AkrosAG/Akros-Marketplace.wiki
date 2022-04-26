@@ -4,7 +4,7 @@ Database changes can be defined in the changelog file so a history of database c
 Liquibase Developer Workflow:
 1. Use your favorite IDE or editor to create a local changeset that contains the change. Refer to the [liquibase docs](https://docs.liquibase.com/start/getting-started-liquibase-yaml-windows.html) or the existing changesets on how to do so.
     - The changeLog files are in `marketplace-service/src/main/resources/liquibase`
-    - The changeSet should be in the changelog-file of the current version (Currently 0.1 until there is a release), NOT the main
+    - The changeSet for now will happen in the `db.changelog-main.yml` file. For the future it is best practice to split changelog files by release and include them in the main.
     - As a best practice, there should be only one change per changeSet
 
 2. Run the backend to trigger the `liquibase update` command through Maven. 
