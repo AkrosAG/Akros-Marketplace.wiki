@@ -12,8 +12,7 @@ This table defines a main category.
 | Column              | Description |
 | -----------         | ----------- |
 | category_id         | Primary Key |
-| description         | Long description |
-| short_description   | Short description |
+| key                 | key for translation |
 
 
 ### Table : FIELD_TYPE_DEFINITION
