@@ -18,20 +18,20 @@ This table defines a main category.
 
 This table defines fields that can appear in a form.
 
-| Column                   | Description                                                               |
-| ------------------------ | ------------------------------------------------------------------------- |
-| field_id                 | Primary Key                                                               |
-| field_type_definition_id | FK to FIELD_TYPE_DEFINITION                                               |
-| category_id              | FK to CATEGORY                                                            |
-| key                      | Key for translation                                                       |
-| min_value                | Minimum range to number field values.                                     |
-| max_value                | Maximum range to number field values.                                     |
-| sort_number              | Position order of field type in any lists or orders.                      |
-| required                 | Indicates whether field Field is required to be none null / not nullable. |
-| searchable               | Indicates whether field will be displayed in the search dialog.           |
-| request                  | Indicates whether field will be displayed for requests                    |
-| offer                    | Indicates whether field will be displayed for offers                      |
-| creation                 | Indicates whether field will be displayed when creating topics            |
+| Column                   | Description                                                                                                         |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| field_id                 | Primary Key                                                                                                         |
+| field_type_definition_id | Determines what kind of [field](<(https://github.com/AkrosAG/Akros-Marketplace/wiki/Field-Type-Definitions)>) it is |
+| category_id              | FK to CATEGORY                                                                                                      |
+| key                      | Key for translation                                                                                                 |
+| min_value                | Minimum range to number field values.                                                                               |
+| max_value                | Maximum range to number field values.                                                                               |
+| sort_number              | Position order of field type in any lists or orders.                                                                |
+| required                 | Indicates whether field Field is required to be none null / not nullable.                                           |
+| searchable               | Indicates whether field will be displayed in the search dialog.                                                     |
+| request                  | Indicates whether field will be displayed for requests                                                              |
+| offer                    | Indicates whether field will be displayed for offers                                                                |
+| creation                 | Indicates whether field will be displayed when creating topics                                                      |
 
 ### Table : FIELD_OPTION
 
