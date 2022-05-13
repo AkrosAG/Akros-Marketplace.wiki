@@ -21,7 +21,7 @@ This table defines fields that can appear in a form.
 | Column                   | Description                                                                                                         |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | field_id                 | Primary Key                                                                                                         |
-| field_type_definition_id | Determines what kind of [field](https://github.com/AkrosAG/Akros-Marketplace/wiki/Field-Type-Definitions) it is |
+| field_type_definition_id | Determines what kind of [field](https://github.com/AkrosAG/Akros-Marketplace/wiki/Field-Type-Definitions) it is     |
 | category_id              | FK to CATEGORY                                                                                                      |
 | key                      | Key for translation                                                                                                 |
 | min_value                | Minimum range to number field values.                                                                               |
