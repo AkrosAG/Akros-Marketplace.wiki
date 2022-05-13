@@ -1,4 +1,4 @@
-The list of fields with the identifier "field_type_definition_id", to be used in front end logic for the construction of dynamic forms
+The list of fields with the identifier "field_type_definition_id", to be used in front end logic for the construction of dynamic forms. These ids can be found in the `field` table of the database (refer to [Field](https://github.com/AkrosAG/Akros-Marketplace/wiki/Database#table--field))
 
 
 | field_type_definition_id | Description                           |
