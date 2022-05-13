@@ -48,6 +48,14 @@ This table defines the values of FIELD_TYPE when FIELD_TYPE_DEFINITION_ID has va
 
 This table defines the person of an offer or a search request. The current table is temporary until the user login functionality is completed.
 
+| Column        | Description  |
+| ------------- | ------------ |
+| advertiser_id | Primary Key  |
+| first_name    | First name   |
+| last_name     | Last name    |
+| e-mail        | E-mail       |
+| phone_number  | Phone-number |
+
 ### Table : TOPIC
 
 This table defines the search request or the offer of an advertiser.
