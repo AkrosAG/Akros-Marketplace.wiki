@@ -35,7 +35,7 @@ This table defines fields that can appear in a form.
 
 ### Table : FIELD_OPTION
 
-This table defines the values of FIELD_TYPE when FIELD_TYPE_DEFINITION_ID has value 5 (Select (single option)) or 6 (Select (multi option)).
+This table defines the values of FIELD_TYPE when FIELD_TYPE_DEFINITION_ID is among the values of a select menu (Refer to [Field Type Definitions](https://github.com/AkrosAG/Akros-Marketplace/wiki/Field-Type-Definitions)). 
 
 | Column          | Description                                                 |
 | --------------- | ----------------------------------------------------------- |
