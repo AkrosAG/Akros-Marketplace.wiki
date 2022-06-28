@@ -123,5 +123,5 @@ Liquibase Developer Workflow:
 
 # Important when making database changes
 In case a story makes a database change, the following should be done in this page:
-1. Update tables and columns descriptions
-2. Update diagram
+1. Update tables and columns descriptions;
+2. Update diagram - updating the db-diagram.png in Architecture/images/ on main branch should update the image on the page automatically;
