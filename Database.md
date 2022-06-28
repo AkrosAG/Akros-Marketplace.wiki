@@ -117,3 +117,10 @@ Liquibase Developer Workflow:
 4. Test the new application code together with the database change.
 5. Commit both the changeset and the application code to source control.
    - The github workflow will migrate the remote database if configured.
+
+# Diagram of the current state of the database
+
+# Important when making database changes
+In case a story makes a database change, the following should be done in this page:
+1. Update tables and columns descriptions
+2. Update diagram
