@@ -119,6 +119,7 @@ Liquibase Developer Workflow:
    - The github workflow will migrate the remote database if configured.
 
 # Diagram of the current state of the database
+![db-diagram](https://github.com/AkrosAG/Akros-Marketplace/blob/main/Architecture/images/db-diagram.png)
 
 # Important when making database changes
 In case a story makes a database change, the following should be done in this page:
