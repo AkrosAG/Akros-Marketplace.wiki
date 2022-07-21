@@ -105,9 +105,16 @@ Liquibase Developer Workflow:
 
 1. Use your favorite IDE or editor to create a local changeset that contains the change. Refer to the [liquibase docs](https://docs.liquibase.com/start/getting-started-liquibase-yaml-windows.html) or the existing changesets on how to do so.
 
-   - The changeLog files are in `marketplace-service/src/main/resources/liquibase`
-   - The changeSet for now will happen in the `db.changelog-main.yml` file. For the future it is best practice to split changelog files by release and include them in the main.
+   - The liquibase related files are in `marketplace-service/src/main/resources/liquibase`
+   - `liquibase.properties` contains settings for the local database
+   - `db.changelog-main.yml` contains the description for where liquibase should search for changelog files
+   - `changelogs` folder contains files with the changesets
    - As a best practice, there should be only one change per changeSet
+   - liquibase will sort the files in the `changelogs` folder by name - that's why a naming structure starting with `VX_XXX_name.yml` was used
+   - A single changelog file can have multiple changesets, which are applied in the order they are in the file
+   - If there is a single changeset - use for id version from the file name(for example if the file name is `V0_000_name.yml` id should be `V0_000`)
+   - If there are multiple changesets - use for id version from the file name / incrementing index for the changests (for example if the file name is `V0_000_name.yml` id for first changeset should be `V0_000/1`, for second `V0_000/2`, for third `V0_000/3`)
+   - guidance for version numbering and ids are not mandatory, but using same style for each change will make finding failing migrations easier
 
 2. Run the marketplace-service to trigger the `liquibase update` command through Maven.
 
