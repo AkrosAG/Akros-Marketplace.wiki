@@ -14,6 +14,25 @@ This table defines a main category.
 | category_id | Primary Key         |
 | key         | Key for translation |
 
+### Table : SUBCATEGORY
+
+This table defines a subcategory.
+
+| Column         | Description         |
+| -------------- | ------------------- |
+| subcategory_id | Primary Key         |
+| key            | Key for translation |
+| category_id    | FK to CATEGORY      |
+
+### Table : SUBCATEGORY_FIELD
+
+This table defines a many to many relationship between SUBCATEGORY and FIELD.
+
+| Column         | Description       |
+| -------------- | ------------------|
+| field_id       | FK to FIELD       |
+| subcategory_id | FK to SUBCATEGORY |
+
 ### Table : FIELD
 
 This table defines fields that can appear in a form.
@@ -22,7 +41,6 @@ This table defines fields that can appear in a form.
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------- |
 | field_id                 | Primary Key                                                                                                         |
 | field_type_definition_id | Determines what kind of [field](https://github.com/AkrosAG/Akros-Marketplace/wiki/Field-Type-Definitions) it is     |
-| category_id              | FK to CATEGORY                                                                                                      |
 | key                      | Key for translation                                                                                                 |
 | min_value                | Minimum range to number field values.                                                                               |
 | max_value                | Maximum range to number field values.                                                                               |
@@ -53,23 +71,21 @@ This table defines the person of an offer or a search request. The current table
 | advertiser_id | Primary Key  |
 | first_name    | First name   |
 | last_name     | Last name    |
-| e-mail        | E-mail       |
+| email         | E-mail       |
 | phone_number  | Phone-number |
 
 ### Table : TOPIC
 
 This table defines the search request or the offer of an advertiser.
 
-| Column          | Description                                                                                          |
-| --------------- | ---------------------------------------------------------------------------------------------------- |
-| topic_id        | Primary Key                                                                                          |
-| advertiser_id   | FK to ADVERTISER (currently always set to 1)                                                         |
-| category_id     | FK to CATEGORY                                                                                       |
-| valid_from      | Topic is valid from.                                                                                 |
-| valid_to        | Topic is valid until.                                                                                |
-| search_or_offer | Indicates whether topic is a request ("SEARCH") or an offer ("OFFER"). Can only be those two values. |
-
-`search_or_offer` should be renamed to `request_or_offer` to avoid confusion.
+| Column           | Description                                                                                          |
+| ---------------- | ---------------------------------------------------------------------------------------------------- |
+| topic_id         | Primary Key                                                                                          |
+| advertiser_id    | FK to ADVERTISER (currently always set to 1)                                                         |
+| subcategory_id   | FK to SUBCATEGORY                                                                                    |
+| valid_from       | Topic is valid from.                                                                                 |
+| valid_to         | Topic is valid until.                                                                                |
+| request_or_offer | Indicates whether topic is a request ("SEARCH") or an offer ("OFFER"). Can only be those two values. |
 
 ### Table : TOPIC_VALUE
 
@@ -79,7 +95,6 @@ This table defines one value of a topic. Each topic has as many values defined a
 | -------------- | ------------------ |
 | topic_value_id | Primary Key        |
 | topic_id       | FK to TOPIC        |
-| category_id    | FK to CATEGORY     |
 | field_id       | FK to FIELD_TYPE   |
 | value          | Value of the field |
 
@@ -95,6 +110,37 @@ Store of Swiss addresses.
 | street_number | Street number. |
 | postal_code   | Postal Code    |
 | city          | City           |
+
+### Table : DATABASECHANGELOG
+
+Table created by liquibase containing all the migration that were done. Latest version of the table and description of the columns - [here](https://docs.liquibase.com/concepts/tracking-tables/databasechangelog-table.html)
+
+| Column         | Description                                                                                                  |
+| -------------- | ------------------------------------------------------------------------------------------------------------ |
+| id             | ID of the changeset                                                                                          |
+| author         | Author of the changeset                                                                                      |
+| filename       | Path to the file containing the changeset                                                                    |
+| dateexecuted   | Date when the changeset was applied                                                                          |
+| orderexecuted  | Order of the execution of the changeset - possible values are EXECUTED, FAILED, SKIPPED, RERAN, and MARK_RAN |
+| md5sum         | Checksum of the changeset when it was executed - used for changeset change check                             |
+| description    | Short auto-generated human readable description of changeset                                                 |
+| comments       | Value from the changeset comment attribute                                                                   |
+| tag            | Tracks which changeset correspond to tag operations                                                          |
+| liquibase      | Version of Liquibase used to execute the changeset                                                           |
+| contexts       | Context(s) used to execute the changeset                                                                     |
+| labels         | Label(s) used to execute the changeset                                                                       |
+| deployoment_id | Changesets deployed together will have the same unique identifier                                            |
+
+### Table : DATABASECHANGELOGLOCK
+
+This table is used by liquibase to ensure only one instance of Liquibase runs at a time. Latest version of the table and description of the columns - [here](https://docs.liquibase.com/concepts/tracking-tables/databasechangelog-table.html)
+
+| Column      | Description                                                                     |
+| ----------- | ------------------------------------------------------------------------------- |
+| id          | ID of the lock - there is currently only one lock                               |
+| locked      | Set to "1" if Liquibase is running against this database - otherwise set to "0" |
+| lockgranted | Date and time that the lock was granted                                         |
+| lockedby    | Human-readable description of who the lock was granted to                       |
 
 # Liquibase
 
