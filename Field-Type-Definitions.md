@@ -19,3 +19,4 @@ The list of fields with the identifier "field_type_definition_id", to be used in
 | 14                       | Select counter 1/2 width              |
 | 15                       | Select counter 1/3 width              |
 | 16                       | Boolean checkbox                      |
+| 17                       | Invisible/Do not render               |
